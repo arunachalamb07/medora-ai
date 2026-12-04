@@ -13,7 +13,6 @@ const DEMO_ACCOUNTS = [
   { role: 'Hospital Admin', email: 'admin@medora.ai' },
   { role: 'Pharmacist', email: 'pharmacist@medora.ai' },
   { role: 'Lab Staff', email: 'lab@medora.ai' },
-  { role: 'Ambulance Ops', email: 'ambulance@medora.ai' },
 ];
 
 export default function LoginPage() {
@@ -63,7 +62,7 @@ export default function LoginPage() {
           <div className="mb-6">
             <span className="text-xs font-bold uppercase tracking-widest text-medcyan-600">Secure JWT Authentication</span>
             <h1 className="text-2xl font-extrabold text-navy-900 mt-1">Sign in to MEDORA AI</h1>
-            <p className="text-sm text-slate-500 mt-1">Role-based access to Patient, Clinical, Lab, Pharmacy, Ambulance & Admin consoles.</p>
+            <p className="text-sm text-slate-500 mt-1">Role-based access to Patient, Clinical, Lab, Pharmacy & Admin consoles.</p>
           </div>
 
           {error && <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">{error}</div>}
@@ -146,7 +145,7 @@ export default function LoginPage() {
           <div className="flex items-center gap-2 text-medcyan-400 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" /> Hackathon Demo Quick-Access
           </div>
-          <h2 className="text-lg font-bold">Instant 7-Role Demo Accounts</h2>
+          <h2 className="text-lg font-bold">Instant 6-Role Demo Accounts</h2>
           <p className="text-xs text-slate-400">
             Click any role below to auto-fill its demo credentials (Password: <code className="text-cyan-300">Medora@2026</code>). Demo records are strictly isolated from real user accounts.
           </p>

@@ -101,20 +101,6 @@ const DEMO_USERS = [
     },
     isDemo: true,
   },
-  {
-    _id: 'usr-amb-1',
-    name: 'Suresh Kumar (Demo Ambulance Operator)',
-    email: 'ambulance@medora.ai',
-    password: DEMO_PASS_HASH,
-    role: 'ambulance_operator',
-    phone: '+91 98407 77889',
-    staffMeta: {
-      department: 'Emergency Dispatch & ALS Fleet',
-      licenseNumber: 'EMS-TN-DEMO-112',
-      hospitalAffiliation: 'Medora Rapid Response Fleet (Demo)',
-    },
-    isDemo: true,
-  },
 ];
 
 // All 20 required doctor specializations (clearly marked as fictional demo profiles)

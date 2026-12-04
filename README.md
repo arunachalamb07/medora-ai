@@ -50,4 +50,3 @@ npm run dev:frontend
 | Hospital Admin | `admin@medora.ai` |
 | Pharmacist | `pharmacist@medora.ai` |
 | Lab Staff | `lab@medora.ai` |
-| Ambulance Operator | `ambulance@medora.ai` |

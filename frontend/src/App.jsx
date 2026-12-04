@@ -85,7 +85,7 @@ export default function App() {
           <Route path="/laboratory" element={<ProtectedRoute><LaboratoryPage /></ProtectedRoute>} />
           <Route path="/patient-monitoring" element={<ProtectedRoute><PatientMonitoringPage /></ProtectedRoute>} />
           <Route path="/blood-bank" element={<ProtectedRoute><BloodBankPage /></ProtectedRoute>} />
-          <Route path="/bed-management" element={<ProtectedRoute><BedManagementPage /></ProtectedRoute>} />
+          <Route path="/bed-management" element={<ProtectedRoute allowedRoles={['admin', 'doctor', 'nurse']}><BedManagementPage /></ProtectedRoute>} />
           <Route path="/surgery-management" element={<ProtectedRoute allowedRoles={['admin', 'doctor', 'nurse']}><SurgeryManagementPage /></ProtectedRoute>} />
           <Route path="/insurance" element={<ProtectedRoute><InsurancePage /></ProtectedRoute>} />
           <Route path="/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />

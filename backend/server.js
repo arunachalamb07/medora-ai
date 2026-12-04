@@ -62,6 +62,9 @@ app.get('/api/health', (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+app.get('/', (req, res) => {
+  res.send('MEDORA backend running');
+});
 
 // Mount REST API routes
 app.use('/api/auth', authRoutes);

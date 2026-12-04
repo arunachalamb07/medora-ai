@@ -130,7 +130,7 @@ export const createMedicalRecord = (req, res) => {
         medicineName: rx.medicineName,
         dosage: `${rx.dosage} (Entered by ${record.doctorName})`,
         prescribedBy: record.doctorName,
-        schedule: rx.schedule || { morning: true, afternoon: false, night: true },
+        schedule: rx.schedule || { morning: false, afternoon: false, night: false, },
         startDate: new Date().toISOString().slice(0, 10),
         endDate: new Date(Date.now() + (rx.durationDays || 7) * 86400000).toISOString().slice(0, 10),
         takenCount: 0,
@@ -467,18 +467,48 @@ export const addVitalReading = (req, res) => {
 };
 
 export const getRemindersAndVaccinations = (req, res) => {
-  return res.json({
-    reminders: demoStore.reminders,
-    vaccinations: demoStore.vaccinations,
-  });
+  const isDemo = getModeFlag(req);
+  const pid = req.user.uniquePatientId || req.user.id;
+
+  const reminders = demoStore.reminders.filter(
+    (r) => r.patientId === pid && Boolean(r.isDemo) === isDemo
+  );
+
+  const vaccinations = demoStore.vaccinations.filter(
+    (v) => v.patientId === pid && Boolean(v.isDemo) === isDemo
+  );
+
+  return res.json({ reminders, vaccinations });
 };
 
 export const logReminderDose = (req, res) => {
-  const idx = demoStore.reminders.findIndex((r) => r._id === req.params.id);
-  if (idx === -1) return res.status(404).json({ message: 'Reminder not found.' });
-  if (req.body.action === 'taken') demoStore.reminders[idx].takenCount += 1;
-  if (req.body.action === 'missed') demoStore.reminders[idx].missedCount += 1;
-  return res.json({ reminder: demoStore.reminders[idx] });
+  const { action } = req.body;
+
+  if (!['taken', 'missed'].includes(action)) {
+    return res.status(400).json({
+      message: 'Invalid action.',
+    });
+  }
+
+  const pid = req.user.uniquePatientId || req.user.id;
+
+  const reminder = demoStore.reminders.find(
+    (r) => r._id === req.params.id && r.patientId === pid
+  );
+
+  if (!reminder) {
+    return res.status(404).json({
+      message: 'Reminder not found.',
+    });
+  }
+
+  reminder.takenCount = reminder.takenCount || 0;
+  reminder.missedCount = reminder.missedCount || 0;
+
+  if (action === 'taken') reminder.takenCount += 1;
+  if (action === 'missed') reminder.missedCount += 1;
+
+  return res.json({ reminder });
 };
 
 export const getFeedbackAndNotifications = (req, res) => {

@@ -57,7 +57,7 @@ export default function DashboardLayout({ children, title, subtitle }) {
         { label: 'Laboratory', to: '/laboratory', icon: FlaskConical },
         { label: 'Pharmacy', to: '/pharmacy', icon: Pill },
         { label: 'Blood Bank', to: '/blood-bank', icon: Droplet },
-        { label: 'Bed & ICU Management', to: '/bed-management', icon: BedDouble },
+        ...(['admin', 'doctor', 'nurse'].includes(user?.role) ? [{ label: 'Bed & ICU Management', to: '/bed-management', icon: BedDouble }] : []),
         { label: 'Surgery Management', to: '/surgery-management', icon: Scissors },
         { label: 'Insurance', to: '/insurance', icon: Shield },
         { label: 'Billing & Invoices', to: '/billing', icon: CreditCard },

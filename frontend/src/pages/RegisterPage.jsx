@@ -111,7 +111,6 @@ export default function RegisterPage() {
                 <option value="admin">Hospital Administrator</option>
                 <option value="pharmacist">Pharmacist</option>
                 <option value="lab_staff">Laboratory Staff</option>
-                <option value="ambulance_operator">Ambulance / Emergency Operator</option>
               </select>
             </div>
 

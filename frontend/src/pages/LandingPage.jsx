@@ -276,7 +276,7 @@ export default function LandingPage() {
           </div>
           <div className="flex gap-2">
             <Link to="/login" className="px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold">
-              Try 7-Role Demo Login
+              Try 6-Role Demo Login
             </Link>
           </div>
         </div>

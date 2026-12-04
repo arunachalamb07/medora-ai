@@ -54,7 +54,7 @@ router.post('/pharmacy/orders', protect, createPharmacyOrder);
 router.patch('/pharmacy/orders/:id', protect, authorizeRoles('pharmacist', 'admin'), verifyPharmacyOrder);
 
 // Beds & ICU
-router.get('/beds', protect, getBeds);
+router.get('/beds', protect, authorizeRoles('admin', 'nurse', 'doctor'), getBeds);
 router.patch('/beds/:id', protect, authorizeRoles('admin', 'nurse', 'doctor'), updateBed);
 
 // Surgeries
